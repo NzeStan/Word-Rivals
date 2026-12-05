@@ -236,14 +236,14 @@ export function Card({
   );
 }
 
-/** A linked image. If the link is empty or fails, shows a themed block so nothing looks broken. */
+/** A linked or bundled image. If the link is empty or fails, shows a themed block so nothing looks broken. */
 export function RemoteImage({
   uri,
   label,
   style,
   contentFit = 'cover',
 }: {
-  uri: string;
+  uri: string | number;
   label?: string;
   style?: ComponentProps<typeof Image>['style'];
   contentFit?: ComponentProps<typeof Image>['contentFit'];
@@ -269,7 +269,7 @@ export function RemoteImage({
   }
   return (
     <Image
-      source={{ uri }}
+      source={typeof uri === 'number' ? uri : { uri }}
       accessibilityLabel={label}
       contentFit={contentFit}
       transition={150}

@@ -1,5 +1,5 @@
 {
-  "_readme": "Baked into the Android build (Android can't load these from a link at launch). Replace the links, then run: npm run assets:sync",
+  "_readme": "Baked into the Android build. The real files are in assets/native/ (originals and SVG sources in brand/). To change one, replace the file there, or put a link below and run: npm run assets:sync",
   "name": "Word Rivals",
   "slug": "word-rivals",
   "scheme": "wordrivals",
@@ -11,10 +11,10 @@
   "easProjectId": "",
   "_easProjectId": "Push needs this: run `npx eas init` once, or copy the ID from expo.dev > your project.",
   "links": {
-    "icon": "https://placehold.co/1024x1024/6C5CE7/FFFFFF/png?text=WR&font=montserrat",
-    "adaptiveForeground": "https://placehold.co/1024x1024/transparent/FFFFFF/png?text=WR&font=montserrat",
-    "adaptiveMonochrome": "https://placehold.co/1024x1024/transparent/000000/png?text=WR&font=montserrat",
-    "splash": "https://placehold.co/600x600/transparent/FFFFFF/png?text=Word+Rivals&font=montserrat",
-    "notificationIcon": "https://placehold.co/96x96/transparent/FFFFFF/png?text=W&font=montserrat"
+    "icon": "",
+    "adaptiveForeground": "",
+    "adaptiveMonochrome": "",
+    "splash": "",
+    "notificationIcon": ""
   }
 }

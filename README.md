@@ -21,9 +21,16 @@ Everything you'd swap lives in [`src/config/`](src/config). Screens never hold a
 | Privacy, terms, support, organizer links | [`links.ts`](src/config/links.ts) | Nothing, the app follows |
 | Error messages, tagline | [`strings.ts`](src/config/strings.ts) | Nothing, the app follows |
 | Live API address | [`app.ts`](src/config/app.ts) | Nothing, the app follows |
-| App icon, splash, notification icon, app name, package ID | [`native.json`](src/config/native.json) | `npm run assets:sync`, then a new build |
+| App icon, splash, notification icon | Replace the file in [`assets/native/`](assets/native) (or set a link in `native.json` and run `npm run assets:sync`) | A new build |
+| App name, package ID, brand colours of the icon and splash | [`native.json`](src/config/native.json) | A new build |
 
 Point `CDN_BASE` in `assets.ts` at your CDN, or paste a full link into any entry.
+The logo and wordmarks are bundled from `assets/brand/`, so they show offline from the first launch.
+
+The brand kit lives in [`brand/`](brand):
+- **`source-svg/`:** the originals of every icon.
+- **`play-console/`:** the 512 px store icon and the 1024 × 500 feature graphic, to upload in the Play Console.
+- **`extra/`:** the splash with the wordmark. Android 12 and newer crop the splash into a circle, so the build uses the tiles-only mark.
 A link that's empty or broken shows a themed block instead of a blank space, and an empty sound link stays silent.
 
 Before a release, list everything still using a placeholder:
@@ -99,6 +106,8 @@ npm run test:e2e      # plays real matches and a whole tournament against the ru
 |---|---|
 | `src/app/` | Screens. Each file is a route |
 | `src/config/` | Everything you can swap |
+| `assets/` | Files baked into the app: native icons and splash, bundled brand images |
+| `brand/` | Brand kit: SVG sources and Play Console graphics (not shipped in the app) |
 | `src/game/` | Match state, word editing, and the game's components (board, keyboard, check-in) |
 | `src/realtime/` | The reconnecting socket and personal events |
 | `src/push/` | Push registration and where a tapped notification leads |

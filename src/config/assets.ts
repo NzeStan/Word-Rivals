@@ -7,7 +7,13 @@
  * - `npm run check:placeholders` lists whatever you haven't replaced yet.
  *
  * The app icon and splash screen are in native.json because they're baked into the build.
+ *
+ * An entry can also be a file bundled with the app: `require('../../assets/brand/...')`.
+ * The brand images are bundled so they work offline from the first launch.
  */
+
+/** A link, or a file bundled with the app (what `require` returns). */
+export type ImageSource = string | number;
 export const CDN_BASE = 'https://placehold.co';
 
 /** Placeholder helper. Delete it once every link below is real. */
@@ -16,8 +22,11 @@ const ph = (w: number, h: number, label: string, bg = '2A2650', fg = 'FFFFFF') =
 
 export const ASSETS = {
   brand: {
-    logo: ph(512, 512, 'WR', '6C5CE7'),
-    wordmark: ph(800, 200, 'Word Rivals', '14122B'),
+    logo: require('../../assets/brand/logo.png') as ImageSource,
+    /** White lettering, for dark backgrounds. */
+    wordmark: require('../../assets/brand/wordmark.png') as ImageSource,
+    /** Dark lettering, for light backgrounds. */
+    wordmarkLight: require('../../assets/brand/wordmark-light.png') as ImageSource,
   },
 
   backgrounds: {

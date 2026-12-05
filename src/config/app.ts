@@ -5,7 +5,8 @@ import Constants from 'expo-constants';
  * computer running Expo, so testing on a real phone needs no setup.
  * EXPO_PUBLIC_API_URL overrides both.
  */
-const PRODUCTION_API_URL = 'https://api.example.com';
+// The Render web service. Change it here when you move to your own domain (e.g. https://api.wordrivals.com).
+const PRODUCTION_API_URL = 'https://word-rivals-api.onrender.com';
 
 function resolveApiUrl(): string {
   const override = process.env.EXPO_PUBLIC_API_URL;

@@ -1,5 +1,5 @@
-// Downloads the app icon, splash and notification icon links from src/config/native.json into assets/native/.
-// Run after changing those links: npm run assets:sync
+// Downloads any links set in src/config/native.json over the files in assets/native/.
+// An empty link keeps the file that's already there. Run after changing a link: npm run assets:sync
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const native = JSON.parse(await readFile(new URL('../src/config/native.json', import.meta.url), 'utf8'));
@@ -14,6 +14,10 @@ const files = {
 
 await mkdir(out, { recursive: true });
 for (const [key, file] of Object.entries(files)) {
+  if (!native.links[key]) {
+    console.log(`${file}  kept (no link set)`);
+    continue;
+  }
   const res = await fetch(native.links[key]);
   if (!res.ok) throw new Error(`${key}: ${native.links[key]} returned ${res.status}`);
   const bytes = Buffer.from(await res.arrayBuffer());
